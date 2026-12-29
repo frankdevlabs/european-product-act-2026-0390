@@ -62,7 +62,7 @@ text, no committee referral, no rapporteur. History: [`TIMELINE.md`](TIMELINE.md
 ## Next milestones to watch
 
 - [ ] **Committee referral** in the European Parliament and appointment of rapporteurs — no date set.
-- [ ] **First examination in the Council** under the Lithuanian Presidency (from 1 January 2027) — no date set.
+- [ ] **First examination in the Council** under the Lithuanian Presidency (first half of 2027) — no date set.
 - [ ] **Dutch assessment (BNC-fiche)** of the proposal — announced, no date set.
 - [ ] **EESC opinion INT/1137** — plenary session, 8 April 2027.
 - [ ] **Agreement between the institutions** — political aim in the Joint Roadmap "One Europe, One Market": fourth quarter of 2027.

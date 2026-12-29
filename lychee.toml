@@ -21,4 +21,5 @@ exclude = [
   "^https://bits-chips\\.com",                 # trade press; times out for the CI link checker (cited by headline+date)
   "^https://publications\\.jrc\\.ec\\.europa\\.eu",  # JRC repository; slow, times out for automated clients
   "^https://www\\.digitaleoverheid\\.nl",      # WAF rejects HEAD (415) under load
+  "^https://claude\\.ai",                       # private documents; needs a login
 ]

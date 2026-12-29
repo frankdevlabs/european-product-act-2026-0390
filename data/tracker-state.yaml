@@ -5,5 +5,47 @@
 # same T1-*/T2-*/T3-* codes. STATUS.md's "As of" date = this file's `last_run`.
 #
 # Ships EMPTY — the first tracker run populates it. Nothing to seed by hand.
-last_run: null
-sources: {}
+last_run: 2026-12-29T10:02:48Z
+sources:
+  T1-01:
+    last_seen_hash: "sha256:68d82165d69eb84544b45014e05a8255af7e29913456a906341fcf53f26e4bed"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-02:
+    last_seen_hash: "sha256:7ede68b13407e3e365a61f8aa0a9c152683d1a4836160654bbeb09ece518e9f1"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-03:
+    last_seen_hash: "sha256:7d646a98764afd6ba37a4f732c318244c36494da0865cceb79abcc519c167575"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-04:
+    last_seen_hash: "sha256:1c67d85ee87bd45320913a474d8196a8d46f2dc215b57bd309cf20537b5c39de"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-05:
+    seen_refs: []
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-06:
+    seen_refs: []
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-07:
+    seen_refs: []
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-08:
+    seen_refs: []
+    last_seen_at: 2026-12-29T10:02:48Z
+  T1-09:
+    seen_refs: []
+    last_seen_at: 2026-12-29T10:02:48Z
+  T2-01:
+    last_seen_hash: "sha256:a5e374d5a0bd50903b8dac988abd08ddad04ca2b585d8b2afd60796944e282c1"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T2-02:
+    last_seen_hash: "sha256:14d4478740a12c7afc365fb3b99ea917edea26f00a3ce52df6ffafa0a080fa89"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T2-03:
+    last_seen_hash: "sha256:35cd9d438373f97b94066aef4a5624ec6f6d560b4681410d0c1151cee0f3087e"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T2-04:
+    last_seen_hash: "sha256:a5bf414e42b32ff15e9dfd0d7c3e68a1503275116bedae3a09ea3689b6b7ad8d"
+    last_seen_at: 2026-12-29T10:02:48Z
+  T2-05:
+    last_seen_hash: "sha256:fad96651b40ab2d3c9c03928404823cb6015161a698d910b9417c485a91ea301"
+    last_seen_at: 2026-12-29T10:02:48Z

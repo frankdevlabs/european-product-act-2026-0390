@@ -1,14 +1,10 @@
 # Document register — the SINGLE source of truth for every official document on the file.
 # sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
 #
-# TEMPLATE NOTE: the rows below are EXAMPLE entries from the reference file 2025/0360 (COD),
-# kept to show the schema and every field in use. Replace them with your file's documents
-# (use the `register-document` skill — it appends here and renders sources/README.md).
-#
 # Field reference:
-#   id            stable institutional id (COM-…, ST-…, WK-…, CM-…, OEIL-…, EDPB-EDPS-…, ECB-…, EESC-…)
+#   id            stable institutional id (COM-…, ST-…, WK-…, CM-…, OEIL-…, EESC-…)
 #   title         quoted descriptive title
-#   body          institution: Commission | Council | Parliament | EDPB-EDPS | ECB | EESC | <Member State> | …
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
 #   date          ISO YYYY-MM-DD
 #   limite        bool — true for Council LIMITE documents
 #   url           authoritative URL (also: celex)
@@ -18,55 +14,172 @@
 #   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
 #   access        omit = fully public; else cite-only | screenshot-only | not-public |
 #                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
-#   lead_source   credit for a Tier-2/3/external lead that surfaced the doc (name+handle, watchlist
-#                 code, tip URL+date) — set when a register run was triggered by a tip, not a Tier-1 feed
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
 #   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
 
 documents:
-  - id: COM-2025-837
-    title: "Digital Omnibus — proposal for a Regulation (digital simplification: GDPR, ePrivacy, P2B, cyber)"
+  - id: COM-2026-1184
+    title: "European Product Act — proposal for a Regulation establishing rules for product compliance, accreditation, and market surveillance"
     body: Commission
-    date: 2025-11-19
+    date: 2026-12-10
     limite: false
-    url: https://eur-lex.europa.eu/procedure/EN/2025_360
-    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0837
-    local: sources/commission/COM-2025-837_proposal_2025-11-19.docx
-    local_annex: sources/commission/COM-2025-837_annex1-correlation-tables_2025-11-19.docx
-    leading_service: "Lead service DG CNECT; political leads EVP Virkkunen and Commissioner McGrath."
-    mandatory_consultees: European Committee of the Regions, European Central Bank, European Economic and Social Committee
+    url: https://single-market-economy.ec.europa.eu/document/download/d2a8f392-f39b-422a-8ff0-fe4a551a0eea_en?filename=COM_2026_1184_1_EN_ACT_part1_v11.pdf
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184
+    leading_service: "DG GROW; Executive Vice-President Stéphane Séjourné."
+    mandatory_consultees: European Economic and Social Committee (European Committee of the Regions is cited in the preamble)
+    local: sources/commission/COM-2026-1184_proposal_2026-12-10.pdf
     notes: >-
-      EXAMPLE row. The proposal this reference repo tracks. Accompanied by SWD(2025) 836; base-text
-      operative extracts in extracts/commission/. Annex I = correlation tables.
-
-  - id: EDPB-EDPS-JO-2-2026
-    title: "EDPB–EDPS Joint Opinion 2/2026 on the Digital Omnibus"
-    body: EDPB-EDPS
-    date: 2026-02-10
+      The proposal this repo tracks. 161 articles in seven Titles, 103 recitals; legal bases Arts 33,
+      114 and 207(2) TFEU; Text with EEA relevance. Amends 14 regulations and repeals Decision
+      768/2008/EC, Regulation (EC) 765/2008 and Regulation (EU) 2019/1020.
+  - id: COM-2026-1184-ANNEXES
+    title: "Annexes 1 to 14 to the proposal"
+    body: Commission
+    date: 2026-12-10
     limite: false
-    url: https://www.edpb.europa.eu/our-work-tools/our-documents/edpbedps-joint-opinion/edpb-edps-joint-opinion-22026-proposal_en
-    local: sources/edpb-edps/EDPB-EDPS-JO-2-2026_opinion_2026-02-10.pdf
+    url: https://single-market-economy.ec.europa.eu/document/download/88f83a34-4d40-4f5c-a0ff-c1fa7ccea83b_en?filename=COM_2026_1184_1_EN_annexe_proposition_part1_v8.pdf
+    local: sources/commission/COM-2026-1184_annexes-1-14_2026-12-10.pdf
     notes: >-
-      EXAMPLE row (advisory-body opinion). Digest: docs/advisory/edpb-edps-jo-2-2026.md.
-
-  - id: ST-9547-2026
-    title: "Presidency revised compromise text (GDPR, ePrivacy, cookies, P2B, cyber)"
+      List of acts (I), passport information (II), conformity modules (III), CE marking (IV),
+      accreditation body (V), amended annexes (VI–XIII), correlation table (XIV).
+  - id: SWD-2026-1184
+    title: "Subsidiarity grid"
+    body: Commission
+    date: 2026-12-10
+    limite: false
+    url: https://single-market-economy.ec.europa.eu/document/download/26cc2df5-b1b6-4415-8e19-6cce337b7183_en?filename=SWD_2026_1184_1_EN_autre_document_travail_service_part1_v5-1.pdf
+    local: sources/commission/SWD-2026-1184_subsidiarity-grid_2026-12-10.pdf
+  - id: SWD-2026-1185-PART1
+    title: "Impact assessment, part 1"
+    body: Commission
+    date: 2026-12-10
+    limite: false
+    url: https://single-market-economy.ec.europa.eu/document/download/24fde1a3-a199-4473-9482-f998dd8c6196_en?filename=SWD_2026_1185_1_EN_impact_assessment_part1_v4.pdf
+    local: sources/commission/SWD-2026-1185_impact-assessment-part1_2026-12-10.pdf
+  - id: SWD-2026-1185-PART2
+    title: "Impact assessment, part 2"
+    body: Commission
+    date: 2026-12-10
+    limite: false
+    url: https://single-market-economy.ec.europa.eu/document/download/2724b594-e174-43bd-b1fb-334b65fb68fb_en?filename=SWD_2026_1185_1_EN_impact_assessment_part2_v5.pdf
+    local: sources/commission/SWD-2026-1185_impact-assessment-part2_2026-12-10.pdf
+  - id: SWD-2026-1186-PART1
+    title: "Summary of the impact assessment, part 1"
+    body: Commission
+    date: 2026-12-10
+    limite: false
+    url: https://single-market-economy.ec.europa.eu/document/download/f27dc250-50ae-4d3d-94dd-bd3340b382b1_en?filename=SWD_2026_1186_1_EN_resume_impact_assessment_part1_v4-1.pdf
+    local: sources/commission/SWD-2026-1186_impact-assessment-summary-part1_2026-12-10.pdf
+  - id: SWD-2026-1186-PART2
+    title: "Summary of the impact assessment, part 2"
+    body: Commission
+    date: 2026-12-10
+    limite: false
+    url: https://single-market-economy.ec.europa.eu/document/download/4824bca7-be95-412c-9a94-db04f346eaf6_en?filename=SWD_2026_1186_1_EN_resume_impact_assessment_part2_v5.pdf
+    local: sources/commission/SWD-2026-1186_impact-assessment-summary-part2_2026-12-10.pdf
+  - id: QANDA-26-2739
+    title: "Questions and answers on the European Product Act"
+    body: Commission
+    date: 2026-12-10
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2739
+    access: cite-only
+  - id: ROADMAP-2026-04
+    title: "Joint Roadmap \"One Europe, One Market\" of Parliament, Council and Commission"
+    body: Commission
+    date: 2026-04-24
+    limite: false
+    url: https://commission.europa.eu/document/download/5445de81-9481-4335-9902-9756159ba614_en?filename=one-europe-one-market-roadmap.pdf
+    local: sources/commission/ROADMAP-2026-04-24_one-europe-one-market_2026-04-24.pdf
+    notes: >-
+      Target for agreement on the act: fourth quarter of 2027. Signing date as given in ST 9568/26.
+  - id: ST-16915-2026
+    title: "Cover note — transmission of COM(2026) 1184 to the Council"
     body: Council
-    date: 2026-05-21
-    limite: true
-    access: public-via-national-parliament
-    register: https://data.consilium.europa.eu/doc/document/ST-9547-2026-INIT/en/pdf   # 404 until released
-    national_parliament: https://www.parlament.gv.at/gegenstand/XXVIII/EU/73322
-    local: sources/council/ST-9547-2026_council-presidency-compromise_2026-05-21.pdf
-    notes: >-
-      EXAMPLE row (Council LIMITE compromise text). Operative text in extracts/council/ (the shipped
-      example set). Shows the LIMITE provenance fields (register + national_parliament + access).
-
-  - id: OEIL-2025-0360
-    title: "Procedure file 2025/0360(COD) — Simplification of the digital legislative framework"
-    body: Parliament
-    date: 2026-01-19
+    date: 2026-12-11
     limite: false
-    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)
+    url: https://data.consilium.europa.eu/doc/document/ST-16915-2026-INIT/en/pdf
+    local: sources/council/ST-16915-2026_cover-note-proposal_2026-12-11.pdf
     notes: >-
-      EXAMPLE row (Parliament procedure file — link-only, no committed file). Joint committee
-      responsible (Rule 59): ITRE + LIBE; opinions JURI + IMCO.
+      COMPET 1514, MI 1349, CONSOM 365, CODEC 2404. Date of receipt 10 December 2026.
+  - id: OEIL-2026-0390
+    title: "Procedure file 2026/0390(COD)"
+    body: Parliament
+    date: 2026-12-10
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0390(COD)
+    access: cite-only
+  - id: EESC-INT-1137
+    title: "Opinion on the European Product Act — in preparation; plenary 7–8 April 2027"
+    body: EESC
+    date: 2026-09-22
+    limite: false
+    url: https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/european-product-act
+    access: cite-only
+    notes: >-
+      Mandatory opinion, rapporteur Oleg Roibu (Employers). Date is the Bureau decision.
+  - id: ST-9568-2026
+    title: "Non-paper of Finland, France, the Netherlands, Portugal and Sweden — \"The European Product Act as cornerstone of the Single Market\""
+    body: Council
+    date: 2026-05-22
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-9568-2026-INIT/en/pdf
+    local: sources/member-states/ST-9568-2026_non-paper-fi-fr-nl-pt-se_2026-05-22.pdf
+    notes: >-
+      COMPET 602, MI 513. For the Competitiveness Council of 28 May 2026. Dates from before the
+      proposal.
+  - id: NL-SO-21501-30-697
+    title: "Netherlands — written consultation on the Competitiveness Council of May 2026 (Dutch)"
+    body: Netherlands
+    date: 2026-05-26
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-21501-30-697.html
+    local: sources/member-states/NL-SO-21501-30-697_schriftelijk-overleg-competitiveness-council_2026-05-26.pdf
+  - id: NL-KST-21501-30-705
+    title: "Netherlands — report of the Competitiveness Council of 28–29 May 2026 (Dutch)"
+    body: Netherlands
+    date: 2026-06-29
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-21501-30-705.html
+    local: sources/member-states/NL-KST-21501-30-705_report-competitiveness-council_2026-06-29.pdf
+  - id: NL-KST-25268-254
+    title: "Netherlands — letter on the evaluation of the Dutch Accreditation Council (Dutch)"
+    body: Netherlands
+    date: 2026-11-26
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1285690.html
+    local: sources/member-states/NL-KST-25268-254_letter-rva-evaluation_2026-11-26.pdf
+  - id: NL-BNC-22112-4485
+    title: "Netherlands — BNC-fiche on the Standardisation Regulation; announces a separate fiche on this act (Dutch)"
+    body: Netherlands
+    date: 2026-12-04
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1283712.html
+    local: sources/member-states/NL-BNC-22112-4485_bnc-fiche-standardisation-regulation_2026-12-04.pdf
+  - id: ORGALIM-2026-05-19
+    title: "Orgalim — position paper on the European Product Act"
+    body: Orgalim
+    date: 2026-05-19
+    limite: false
+    url: https://orgalim.eu/wp-content/uploads/Orgalim-EPA-Position-Paper.pdf
+    local: sources/stakeholders/ORGALIM_position-paper-european-product-act_2026-05-19.pdf
+    notes: >-
+      Dates from before the proposal.
+  - id: BEUC-JOINT-2026-12-10
+    title: "Joint statement of consumer and environmental organisations and industry on online intermediaries"
+    body: BEUC and co-signatories
+    date: 2026-12-10
+    limite: false
+    url: https://www.beuc.eu/letters/european-consumer-environmental-organisations-and-industries-warn-european-product-act
+    local: sources/stakeholders/BEUC-JOINT_statement-online-intermediaries_2026-12-10.pdf
+  - id: AGENCE-EUROPE-14001-11
+    title: "Agence Europe — \"With European Product Act, Commission targets online platforms and seeks to strengthen market surveillance\""
+    body: Agence Europe
+    date: 2026-12-11
+    limite: false
+    url: https://agenceurope.eu/en/bulletin/article/14001/11/with-european-product-act-commission-targets-online-platforms-and-seeks-to-strengthen-market-surveillance
+    access: cite-only
+    notes: >-
+      First reactions of BEUC, BusinessEurope and Detergents Europe.

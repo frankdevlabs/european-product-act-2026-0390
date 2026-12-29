@@ -55,9 +55,10 @@ The entry point is the `/tracker-issue` command (or invoke this skill directly).
    **close the issue as not-relevant** — do not edit the repo.
    - **Scope tie-breaker for EP committee docs.** A committee may opine on *both* sibling files; a
      PE-number can be mis-attributed by a listing-page summary. Confirm the **interinstitutional
-     reference on the document itself** matches **this** file (`tracker.yaml` `file_id`), not a
-     `keep_apart` sibling, and confirm the **rapporteur** (the same committee can have a different
-     rapporteur on each sibling file). Cross-check OEIL for *both* files before deciding scope.
+     reference on the document itself** matches **this** file (`tracker.yaml` `file_id` = `2026/0390
+     (COD)`), not the `keep_apart` file **Standardisation Regulation `2026/0307 (COD)`**, and confirm the **rapporteur**
+     (the same committee can have a different rapporteur on each sibling file). Cross-check OEIL for
+     *both* files before deciding scope.
    - **Tier-3 can carry Tier-1 substance — upgrade the playbook.** The flagged source's tier sets
      priority, not the *type* of integration. If a Tier-2/Tier-3 item (NGO/media/Bluesky) surfaces a
      **primary institutional document** (a Council text, an EP committee opinion/report/amendments, an

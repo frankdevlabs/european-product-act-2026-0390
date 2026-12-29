@@ -1,6 +1,7 @@
 # Link-checker config. Internal relative links (incl. the committed PDFs) are checked normally.
 # External hosts that bot-block or that we cite by number rather than assert as live are excluded.
-accept = [200, 202, 206, 403, 429]
+# 415 = WAF rejecting lychee's HEAD probe (the host serves the page fine to a GET/browser).
+accept = [200, 202, 206, 403, 415, 429]
 max_retries = 3
 retry_wait_time = 2
 timeout = 30
@@ -11,7 +12,13 @@ exclude = [
   "^https://eur-lex\\.europa\\.eu",            # returns 202 to automated clients
   "^https://oeil\\.europarl\\.europa\\.eu",    # bot-sensitive
   "^https://www\\.linkedin\\.com",             # blocks automated access
-  "^https://aichamber\\.eu",                   # PDF host times out for automated clients (stakeholder open letter)
-  "^https://netzpolitik\\.org/wp-upload/",     # LIMITE mirror PDFs; slow/bot-blocking (cited copies, not asserted live)
-  "^https://zoek\\.officielebekendmakingen\\.nl",  # Dutch Kamervragen RSS query URLs (watchlist feeds, not asserted live)
+  "^https://zoek\\.officielebekendmakingen\\.nl",
+  "^https://open\\.overheid\\.nl",             # blocks automated access (NL government document host)
+  "^https://www\\.tweedekamer\\.nl",           # bot-sensitive download endpoints (cited by document number)
+  "^https://www\\.rijksoverheid\\.nl",         # bot-sensitive (mirror copies, cited by date)
+  "^https://www\\.computable\\.nl",            # bot-blocks / paywalled press host
+  "^https://ieu-monitoring\\.com",             # slow host; times out for the CI link checker (mirror copies)
+  "^https://bits-chips\\.com",                 # trade press; times out for the CI link checker (cited by headline+date)
+  "^https://publications\\.jrc\\.ec\\.europa\\.eu",  # JRC repository; slow, times out for automated clients
+  "^https://www\\.digitaleoverheid\\.nl",      # WAF rejects HEAD (415) under load
 ]

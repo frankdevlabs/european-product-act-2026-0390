@@ -2,18 +2,20 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-> **Built from the EU legislative-tracker template.** The file this repo follows is defined once in
-> [`tracker.yaml`](tracker.yaml); the `<PLACEHOLDER>` tokens below are filled from it by
-> `python3 bootstrap.py`. Starting a fresh file? Read `SETUP.md` first.
+> **Built from the [EU legislative-tracker template](https://github.com/frankdevlabs/eu-legislative-tracker-template).**
+> The file this repo follows is defined once in [`tracker.yaml`](tracker.yaml); identity values in the
+> static docs are filled from it by `python3 bootstrap.py` (safe to re-run after editing tracker.yaml).
 
 ## What this repo is
 
 A personal, open **legislative tracker** — not a software project. It follows one EU file:
-**<FILE-ID>**, the Commission's *<SHORT-NAME>* proposal **<PROPOSAL-ID> final** (<PROPOSAL-DATE>)
-on the strand: <STRAND>. (These facts come from [`tracker.yaml`](tracker.yaml).)
+**2026/0390 (COD)**, the Commission's *European Product Act* (EPA) proposal **COM(2026) 1184 final** (2026-12-10)
+on the strand: horizontal EU product compliance — economic operators and online marketplaces, accreditation and conformity assessment, CE marking, digital product passport and European Product Registry, market surveillance, Union-level enforcement and market surveillance fee. (These facts come from [`tracker.yaml`](tracker.yaml).)
 
-**Scope guard:** this repo tracks `<FILE-ID>` **only**. It is *not* `<KEEP-APART-ID>`
-(<KEEP-APART-NOTE>) — a separate file. Keep them apart. The authoritative scope is
+**Scope guard:** this repo tracks `2026/0390 (COD)` **only**. It is *not* `2026/0307 (COD)`
+(Standardisation Regulation, COM(2026) 780 — the other half of the product package) and *not* `2025/0359 (COD)` (digital omnibus on
+AI, tracked in its own sibling repo). The European Product Act itself amends 14 regulations, including the AI Act (Art 147): those
+amendments ARE in scope, other changes to the same acts are not. The authoritative scope is
 [`tracker.yaml`](tracker.yaml) (`file_id` vs `keep_apart`).
 
 There is no build, no app, no test suite. The "code" is Markdown + YAML + three Python skill drivers.
@@ -31,14 +33,15 @@ The repo deliberately separates three layers so links stay stable as the file ev
 `extracts/commission/` is the **base text** (the Commission proposal — the diff baseline).
 `extracts/council/` holds one file-set **per Council compromise version** (`ST-<nnnn>-<yyyy>`),
 structured identically so `git diff` between versions is meaningful. The slices in each set are listed
-in [`tracker.yaml`](tracker.yaml) (`extract_slices`) — for this file: `_gdpr-art3-amendments`,
-`_eprivacy-art5`, `_cyber-art6-9`, `_final-art10-11`, `_recitals` (plus informational cross-ref slices).
-The shipped EXAMPLE set is the Commission baseline + Council `ST-9547-2026`.
+in [`tracker.yaml`](tracker.yaml) (`extract_slices`) — they follow COM(2026) 1184's own Title/Chapter
+structure (`_general-provisions-art1-3` … `_recitals`). The **Commission baseline is transcribed in full**
+(34 files: 161 articles, 103 recitals, 14 annexes, explanatory memorandum; anchors `article-N`/`recital-N`/`annex-N`).
+No Council compromise text exists yet.
 `extracts/parliament/` holds **EP committee texts** (draft opinions, draft reports, tabled amendments),
 **one file per committee document** (`<CMTE>-PA-<number>_draft-opinion.md`, …). These are *not*
 consolidated like the Council texts — they are discrete numbered amendments in two-column tables,
 transcribed as tabled (see `extracts/parliament/_TRANSCRIPTION_GUIDE.md`). This layer is **optional** —
-relevant only while the file has a live EP stage.
+relevant only while the file has a live EP stage. The committees are not decided yet; the tracker polls IMCO, ITRE, INTA, ENVI and JURI.
 
 ## Single sources of truth (don't hand-edit downstream copies)
 
@@ -95,10 +98,8 @@ to recover — transcribe the discrete amendments as tabled (so `pdf_changes.py`
 is an optional cross-check only if pymupdf is available.
 
 Two recurring traps:
-- **Scope.** A committee can opine on *both* sibling files — confirm the doc's own interinstitutional
-  reference matches this repo's `file_id` (`tracker.yaml`), not a `keep_apart` sibling. Check the
-  rapporteur too (the same committee can have a different rapporteur on each sibling file). A
-  listing-page summary can mis-attribute a row; the cover page is the tie-breaker.
+- **Scope.** The same committee can work on the Standardisation Regulation (`2026/0307 (COD)`) at the same time —
+  confirm the doc's own interinstitutional reference matches this repo's `file_id` (`2026/0390 (COD)`). Check the rapporteur too. A listing-page summary can mis-attribute a row; the cover page is the tie-breaker.
 - **doceo is WAF-blocked.** `www.europarl.europa.eu/doceo/...` returns HTTP 202 (AWS-WAF JS challenge)
   to all non-browser clients, for both `.pdf` and `.docx` — `curl`/WebFetch get 0 bytes. Confirm
   existence/metadata via the committee *documents* pages and OEIL, but obtain the operative text with the shared fetcher — `python3 $HOME/law-tracker/lib/fetch_blocked_doc.py "<doceo-url>" "sources/parliament/<DOC-ID>_<slug>_<date>.pdf"` (tiers curl-impersonate → headless Chromium and solves the AWS-WAF; setup in `~/law-tracker/lib/SETUP.md`) — commit it under `sources/parliament/`, then transcribe. If the fetcher fails, fall back to a manual browser download or a non-WAF mirror. If
@@ -110,7 +111,7 @@ Two recurring traps:
 - **Relative links only** inside the repo — never `github.com/...` absolute URLs (they break on rename/fork/mirror).
 - **Deep-link into `extracts/*.md#anchor`, not `sources/*.pdf#page`** — GitHub's PDF viewer can't anchor to a page.
 - **Document naming:** `<INSTITUTIONAL-ID>_<short-description>_<ISO-date>.<ext>` — stable number first, ISO
-  date last, so chronological sort works (e.g. `ST-9547-2026_council-presidency-compromise_2026-05-21.pdf`).
+  date last, so chronological sort works (e.g. `ST-16915-2026_cover-note-proposal_2026-12-11.pdf`).
 - **Link checking (CI):** `lychee` runs on push/PR/weekly via `.github/workflows/link-check.yml`, configured
   by `lychee.toml`. Internal links are checked strictly; some external hosts (consilium register, EUR-Lex,
   Oeil, LinkedIn) are excluded because they bot-block or 404 for unreleased LIMITE docs.

@@ -2,89 +2,110 @@
 # tracker.yaml — the SINGLE source of truth for this tracker's file identity.
 #
 # This is the one place that says *which* EU file this repo follows. Everything
-# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from
-# here or is filled from here by `python3 bootstrap.py`.
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
 #
-# It ships FILLED IN with file 2025/0360 (COD) — the Digital Omnibus — as a
-# complete worked example, matching the EXAMPLE content elsewhere in the repo.
-# To start a new tracker:
-#   1. Replace every value below with your file's.
-#   2. Run `python3 bootstrap.py` to push the <PLACEHOLDER> tokens into the
-#      static docs (CLAUDE.md, README.md, STATUS.template.md -> STATUS.md).
-#   3. Replace the EXAMPLE-marked content (see SETUP.md).
-# See SETUP.md for the full checklist.
+# This tracker follows file 2026/0390 (COD) — the European Product Act (EPA).
+# The daily routine's prompt (~/law-tracker/prompt-epa.md) mirrors the watchlist
+# below: change both together.
 # ============================================================================
 
 # --- Identity ---------------------------------------------------------------
-file_id: "2025/0360 (COD)"                # interinstitutional file number + procedure type
-short_name: "Digital Omnibus (data/cyber)"
-strand: "GDPR, ePrivacy/cookies, P2B, cyber incident-reporting"
+file_id: "2026/0390 (COD)"                # interinstitutional file number + procedure type
+short_name: "European Product Act"
+strand: "horizontal EU product compliance — economic operators and online marketplaces, accreditation and conformity assessment, CE marking, digital product passport and European Product Registry, market surveillance, Union-level enforcement and market surveillance fee"
 
 proposal:
-  id: "COM(2025) 837"                     # Commission proposal id (without "final")
-  date: "2025-11-19"                      # ISO
-  swd: "SWD(2025) 836"                    # accompanying staff working doc, if any
-  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0837"
-  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)"
+  id: "COM(2026) 1184"                    # Commission proposal id (without "final")
+  date: "2026-12-10"                      # ISO
+  swd: "SWD(2026) 1185"                   # impact assessment (2 parts; summary = SWD(2026) 1186; subsidiarity grid = SWD(2026) 1184)
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0390(COD)"
 
-# Sibling file(s) that are easy to confuse with this one and must NOT be tracked
-# here. Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+# Files that are easy to confuse with this one and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
 keep_apart:
+  - file_id: "2026/0307 (COD)"
+    note: "Standardisation Regulation, COM(2026) 780, 6 October 2026 — the other half of the product package; this file refers to it for standards and common specifications"
   - file_id: "2025/0359 (COD)"
-    note: "AI-Act Digital Omnibus — a separate, faster file on the AI Act strand"
+    note: "Digital omnibus on AI — amends the AI Act; tracked in its own sibling repo. This file also amends the AI Act (Art 147, Annexes X), which IS in scope here"
 
-legal_bases: ["Article 16(2) TFEU", "Article 114 TFEU"]
+legal_bases: ["Article 33 TFEU", "Article 114 TFEU", "Article 207(2) TFEU"]   # per the citations of COM(2026) 1184
 
-# Existing laws this file amends/repeals. Drives docs/instruments/ pages.
+# Existing laws this file repeals (Arts 154–156) or amends (Arts 140–153).
 instruments:
-  - { name: "GDPR", celex: "2016/679" }
-  - { name: "ePrivacy Directive", celex: "2002/58" }
-  - { name: "NIS2 Directive", celex: "2022/2555" }
-  - { name: "P2B Regulation", celex: "2019/1150" }
+  - { name: "Decision on a common framework for the marketing of products (repealed)", celex: "768/2008/EC" }
+  - { name: "Accreditation Regulation (repealed)", celex: "765/2008" }
+  - { name: "Market Surveillance Regulation (repealed)", celex: "2019/1020" }
+  - { name: "Construction Products Regulation 2011", celex: "305/2011" }
+  - { name: "Personal protective equipment", celex: "2016/425" }
+  - { name: "Appliances burning gaseous fuels", celex: "2016/426" }
+  - { name: "Fertilising products", celex: "2019/1009" }
+  - { name: "General Product Safety Regulation", celex: "2023/988" }
+  - { name: "Machinery Regulation", celex: "2023/1230" }
+  - { name: "Batteries Regulation", celex: "2023/1542" }
+  - { name: "AI Act", celex: "2024/1689" }
+  - { name: "Ecodesign for Sustainable Products Regulation", celex: "2024/1781" }
+  - { name: "Forced Labour Regulation", celex: "2024/3015" }
+  - { name: "Construction Products Regulation 2024", celex: "2024/3110" }
+  - { name: "Toy Safety Regulation", celex: "2025/2509" }
+  - { name: "Detergents Regulation", celex: "2026/405" }
+  - { name: "Union Customs Code", celex: "2026/2108" }
 
 # The per-version operative-text file set under extracts/. EACH compromise
 # version gets one file per slice, named ST-<nnnn>-<yyyy>_<slice>.md, so
-# `git diff` between versions lines up. For another file these slices differ —
-# they follow your file's article groupings, not these.
+# `git diff` between versions lines up.
+# Follows COM(2026) 1184's own Title/Chapter structure (161 articles, 7 titles, 14 annexes).
 extract_slices:
-  - gdpr-art3-amendments
-  - eprivacy-art5
-  - cyber-art6-9
-  - final-art10-11
-  - recitals
-  # 2025/0360 also carries these informational cross-ref slices in some versions:
-  - dataact-art1
-  - sdg-art2
-  - eudpr-art4
+  - general-provisions-art1-3                                 # Title I — subject matter, scope, definitions
+  - cooperation-placing-on-market-art4-8                      # Title II — cooperation, responsible economic operator, free movement, essential requirements, presumption of conformity
+  - non-aligned-operators-art9-10                             # Title II — authorised representatives for non-aligned legislation, product responsibility record
+  - economic-operators-ce-marking-art11-18                    # Title II — manufacturers, importers, distributors, fulfilment, refurbishers, CE marking
+  - online-marketplaces-art19-20                              # Title II — providers of online marketplaces
+  - accreditation-art21-35                                    # Title III — accreditation
+  - conformity-assessment-art36-37                            # Title III — conformity assessment procedures
+  - notification-art38-45                                     # Title III — notification of conformity assessment bodies
+  - notified-bodies-art46-56                                  # Title III — requirements and duties of notified bodies
+  - digital-product-passport-art57-71                         # Title IV — digital product passport
+  - european-product-registry-art72-76                        # Title IV — European Product Registry, product responsibility records
+  - dpp-aligned-legislation-art77                             # Title IV — passport for aligned sectoral legislation
+  - market-surveillance-national-art78-99                     # Title V — national market surveillance
+  - compliance-network-art100-107                             # Title V — Union Product Compliance Network
+  - union-level-enforcement-art108-113                        # Title V — Commission enforcement, market surveillance fee, EU Customs Authority
+  - imports-customs-art114-119                                # Title V — products entering the Union market
+  - digital-tools-art120-121                                  # Title V — digital tools, EU Market Surveillance Data Hub
+  - emergency-art122-126                                      # Title VI — internal market emergency
+  - financing-delegation-confidentiality-art127-134           # Title VII — financing, delegation, committee, confidentiality
+  - penalties-art135-139                                      # Title VII — penalties
+  - amendments-cpr2011-ppe-gas-fertilisers-art140-143         # amendments — 305/2011, 2016/425, 2016/426, 2019/1009
+  - amendments-gpsr-art144                                    # amendments — 2023/988
+  - amendments-machinery-batteries-art145-146                 # amendments — 2023/1230, 2023/1542
+  - amendments-ai-act-art147                                  # amendments — 2024/1689
+  - amendments-espr-forced-labour-cpr2024-art148-150          # amendments — 2024/1781, 2024/3015, 2024/3110
+  - amendments-toys-detergents-customs-art151-153             # amendments — 2025/2509, 2026/405, 2026/2108
+  - final-provisions-art154-161                               # repeal, transition, evaluation, application
+  - annexes-1-2                                               # Annex I list of legislation, Annex II passport information
+  - annex-3-conformity-modules                                # Annex III modules
+  - annexes-4-5                                               # Annex IV CE marking, Annex V recognised accreditation body
+  - annexes-6-13-amended-annexes                              # amended annexes of sector acts
+  - annex-14-correlation-table                                # correlation table
+  - recitals                                                  # all 103 recitals
+  - explanatory-memorandum                                    # explanatory memorandum (Commission only)
 
 # OLP actor skeleton for STATUS.md "Where each institution stands".
 co_legislators:
   council:
-    config: "working party / Antici Group (Simplification)"
+    config: "Competitiveness (COMPET code on ST 16915/26); working party not known yet"
   parliament:
-    committees_responsible: ["ITRE", "LIBE"]   # joint, Rule 59
-    committees_opinion: ["IMCO", "JURI"]
+    committees_responsible: []             # OEIL 29 Dec 2026: "Preparatory phase in Parliament", referral not decided
+    committees_opinion: []
 
 # Advisory bodies that must be / have been consulted (drives the STATUS advisory table).
-advisory_bodies: ["EDPB-EDPS", "ECB", "EESC", "CoR"]
+advisory_bodies: ["EESC", "CoR"]
 
 # ============================================================================
 # Watchlist — the sources the daily tracker monitors. Consumed by
 # .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
-# "[tracker]" issue to its `affects` list). The same mapping must be mirrored in
-# the cron prompt (~/law-tracker/prompt.md) — keep the two in sync.
-#
-# This ships with a REPRESENTATIVE SUBSET of the 35 sources used for 2025/0360
-# (full list lived in the old data/watchlist.yaml). Replace with your file's
-# sources. Fields per source:
-#   tier        T1 (institutional) | T2 (stakeholder) | T3 (social)
-#   kind        institutional | stakeholder | social
-#   label       human-readable name (matches the issue body "**Source:**")
-#   url         watched URL (T1/T2); omitted for T3 (Bluesky uses handle/did)
-#   handle/did  Bluesky actor (T3 only)
-#   document_id optional join to data/documents.yaml (when the source IS a doc)
-#   affects     downstream files/dirs to review on a substantive hit
-#   notes       fetch quirks / scope rules
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
 # ============================================================================
 watchlist:
   sources:
@@ -92,77 +113,165 @@ watchlist:
     T1-01:
       tier: T1
       kind: institutional
-      label: "OEIL — Parliament procedure file (HTML)"
-      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)"
-      document_id: OEIL-2025-0360
-      affects: [STATUS.md, TIMELINE.md]
+      label: "OEIL — Parliament procedure file 2026/0390(COD) (HTML)"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0390(COD)"
+      document_id: OEIL-2026-0390
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        First thing to watch: the committee referral. When it appears, fill co_legislators.parliament above and drop the EP committees that have no role (T1-05 to T1-09).
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex Cellar — Commission proposal (CELEX 52026PC1184)"
+      url: "https://publications.europa.eu/resource/celex/52026PC1184"
+      document_id: COM-2026-1184
+      affects: [extracts/commission/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Machine-readable fallback for AWS-WAF-blocked EUR-Lex pages. Base text rarely changes; a corrigendum would show here.
     T1-03:
       tier: T1
       kind: institutional
-      label: "EUR-Lex Cellar — Commission proposal (CELEX 52025PC0837)"
-      url: "https://publications.europa.eu/resource/celex/52025PC0837"
-      document_id: COM-2025-837
-      affects: [extracts/commission/, STATUS.md, TIMELINE.md]
-      notes: "Machine-readable fallback for AWS-WAF-blocked EUR-Lex pages. Base text rarely changes."
+      label: "EUR-Lex — European Product Act procedure history (HIS page)"
+      url: "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52026PC1184"
+      affects: [STATUS.md, TIMELINE.md]
+      notes: >-
+        EUR-Lex bot-blocks (202/WAF); fetch with ~/law-tracker/lib/fetch_blocked_doc.py.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "Council register — ST 16915/2026 (cover note; future compromise texts)"
+      url: "https://data.consilium.europa.eu/doc/document/ST-16915-2026-INIT/en/pdf"
+      document_id: ST-16915-2026
+      affects: [extracts/council/, docs/provisions/, STATUS.md, TIMELINE.md, docs/institutional-positions.md, data/positions.csv]
+      notes: >-
+        HIGHEST PRIORITY once Council texts appear. LIMITE texts 404 on the live register: fall back to national-parliament records or press mirrors. A new ST version -> transcribe-council-extract skill, then cascade through provisions/positions. OUTAGE SIGNATURE: HTTP 500 + 0 bytes. Probe a control document (.../ST-9000-2025-INIT/en/pdf); if that fails too it is a host-side outage: wait and re-poll.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "EP IMCO committee — latest documents on the European Product Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=IMCO"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        IMCO: internal market and consumer protection; led on the Market Surveillance Regulation and the GPSR. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py IMCO --match-title '(?i)product act|2026/0390'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "EP ITRE committee — latest documents on the European Product Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=ITRE"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        ITRE: industry. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py ITRE --match-title '(?i)product act|2026/0390'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "EP INTA committee — latest documents on the European Product Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=INTA"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        INTA: trade; Article 207 TFEU is a legal basis. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py INTA --match-title '(?i)product act|2026/0390'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-08:
+      tier: T1
+      kind: institutional
+      label: "EP ENVI committee — latest documents on the European Product Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=ENVI"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        ENVI: environment and health; led on ESPR and batteries. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py ENVI --match-title '(?i)product act|2026/0390'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
     T1-09:
       tier: T1
       kind: institutional
-      label: "Austrian Parliament — EU dossier (hosts Council LIMITE texts)"
-      url: "https://www.parlament.gv.at/gegenstand/XXVIII/EU/73322"
-      affects: [extracts/council/, docs/provisions/, STATUS.md, TIMELINE.md, docs/institutional-positions.md, data/positions.csv]
-      notes: "HIGHEST PRIORITY for new Council LIMITE compromise texts. A new ST version -> hand off to the transcribe-council-extract skill, then cascade through provisions/positions."
+      label: "EP JURI committee — latest documents on the European Product Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=JURI"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        JURI: legal affairs. Role on this file not decided. Poll with ~/law-tracker/lib/ep_committee_docs.py JURI --match-title '(?i)product act|2026/0390'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-10:
+      tier: T1
+      kind: institutional
+      label: "Commission (DG GROW) — European Product Act page"
+      url: "https://single-market-economy.ec.europa.eu/single-market/goods/european-product-act_en"
+      affects: [STATUS.md, TIMELINE.md, docs/commission-proposal.md]
+      notes: >-
+        Links to the proposal, annexes, impact assessment and Q&A.
+    T1-11:
+      tier: T1
+      kind: institutional
+      label: "EESC — opinion INT/1137 European Product Act"
+      url: "https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/european-product-act"
+      document_id: EESC-INT-1137
+      affects: [docs/advisory/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Mandatory opinion, rapporteur Oleg Roibu; plenary 7-8 April 2027.
+    T1-12:
+      tier: T1
+      kind: institutional
+      label: "EDPS — opinions (listing)"
+      url: "https://www.edps.europa.eu/data-protection/our-work/our-work-by-type/opinions_en"
+      affects: [docs/advisory/, STATUS.md, TIMELINE.md]
+      notes: >-
+        No opinion on this file. Listing page: only a title that names the European Product Act or 2026/0390 is a hit.
     T1-13:
       tier: T1
       kind: institutional
-      label: "EDPB–EDPS Joint Opinion"
-      url: "https://www.edpb.europa.eu/our-work-tools/our-documents/edpbedps-joint-opinion/edpb-edps-joint-opinion-22026-proposal_en"
-      document_id: EDPB-EDPS-JO-2-2026
-      affects: [docs/advisory/edpb-edps-jo-2-2026.md, docs/institutional-positions.md]
+      label: "Officiële bekendmakingen — dossier 22112 (BNC-fiches)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2222112%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The BNC-fiche on this file is still to come; nr. 4485 (standardisation regulation) announces it. RSS query endpoint, newest first.
     T1-14:
       tier: T1
       kind: institutional
-      label: "officielebekendmakingen.nl — Kamervragen (vragen + Aanhangsel) [EXEMPLAR — retune per file]"
-      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(((w.publicatienaam==%22Kamervragen+(Aanhangsel)%22)or(w.publicatienaam==%22Kamervragen+zonder+antwoord%22)))and((cql.textAndIndexes=%22Omnibus%22)and((cql.textAndIndexes=%22privacy%22)or(cql.textAndIndexes=%22gegevensbescherming%22)or(cql.textAndIndexes=%22AVG%22)))&svel=Publicatiedatum&svol=Aflopend"
+      label: "Officiële bekendmakingen — dossier 21501-30 (Raad voor Concurrentievermogen)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2221501-30%22)&svel=Publicatiedatum&svol=Aflopend"
       affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
       notes: >-
-        EXEMPLAR (shown tuned for the Digital Omnibus reference file). A Dutch Kamervragen RSS feed from
-        officielebekendmakingen.nl, ORing the two publicatienaam values 'Kamervragen (Aanhangsel)' (the
-        ah-tk-… answers) and 'Kamervragen zonder antwoord' (the kv-tk-… questions), with file-specific
-        keywords ANDed in via cql.textAndIndexes (single '=', NOT '=='; the '==' exact-phrase form returns 0).
-        Newest-first (svel=Publicatiedatum&svol=Aflopend). When bootstrapping a new tracker, REPLACE the
-        keyword terms with ones specific to that file and verify the feed is small and on-topic before relying
-        on it. kv-tk-…=question filed, ah-tk-…=government answer (incl. uitstel-beantwoording). Route to
-        docs/member-state-positions.md.
-    # --- Tier 2: NGO / journalism / law firm -------------------------------
+        Annotated agendas, reports and written consultations of the Competitiveness Council.
+    T1-15:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — all publications with 'European Product Act'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22European%20Product%20Act%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query. Many hits only mention the act in passing; open the document before filing it as relevant. Overlaps T1-13/T1-14: one issue per document.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
     T2-01:
       tier: T2
       kind: stakeholder
-      label: "noyb — RSS"
-      url: "https://noyb.eu/en/rss"
+      label: "BEUC — press releases"
+      url: "https://www.beuc.eu/press-releases"
       affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        European consumer organisation; asks for last-resort liability of online marketplaces.
     T2-02:
       tier: T2
       kind: stakeholder
-      label: "EDRi — feed"
-      url: "https://edri.org/feed/"
+      label: "Orgalim — news"
+      url: "https://orgalim.eu/news/"
       affects: [docs/stakeholders.md, docs/fault-lines.md]
-    # KEEP for any file: unlike the example sources above, this one is
-    # file-agnostic. Consilium's meeting/main-results pages serve a
-    # browser-check page to curl, so a tracker cannot poll Council outcomes
-    # directly — this feed mirrors them (e.g. TTE/Telecom Council "main
-    # results"). Filter on your file's keywords; treat a match on the lead
-    # Council formation as Tier-1-grade signal.
+      notes: >-
+        Technology industries.
     T2-03:
       tier: T2
       kind: stakeholder
-      label: "INSIGHT EU MONITORING — RSS"
-      url: "https://ieu-monitoring.com/feed/"
+      label: "CEN-CENELEC — news"
+      url: "https://www.cencenelec.eu/news-and-events/news/"
+      affects: [docs/stakeholders.md]
+      notes: >-
+        European standards bodies; the standardisation regulation (2026/0307) itself is out of scope.
+    T2-04:
+      tier: T2
+      kind: stakeholder
+      label: "KAN (Commission for Occupational Health and Safety and Standardisation) — news"
+      url: "https://www.kan.de/en/service/news"
+      affects: [docs/stakeholders.md]
+      notes: >-
+        German occupational-safety view on product and machinery rules.
+    T2-05:
+      tier: T2
+      kind: stakeholder
+      label: "Eunews (IT) — EU institutional news RSS"
+      url: "https://www.eunews.it/feed/"
       affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
-    # --- Tier 3: Bluesky watchlist -----------------------------------------
-    T3-02:
-      tier: T3
-      kind: social
-      label: "Bluesky — noyb.eu"
-      handle: "noyb.eu"
-      did: "did:plc:6tig4nnvqut4jhyxmvqbxbag"
-      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Italian-language. Secondary source only: use it to spot a step, confirm on Tier 1.

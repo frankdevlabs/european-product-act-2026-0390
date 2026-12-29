@@ -1,19 +1,19 @@
-# <SHORT-NAME> Tracker — File <FILE-ID>
+# European Product Act Tracker — File 2026/0390 (COD)
 
-A personal, open tracker for the EU **<SHORT-NAME>** proposal. Strand: <STRAND>.
+A personal, open tracker for the EU **European Product Act** (EPA) proposal. Strand: horizontal EU product compliance — economic operators and online marketplaces, accreditation and conformity assessment, CE marking, digital product passport and European Product Registry, market surveillance, Union-level enforcement and market surveillance fee.
 
-> **Built from the EU legislative-tracker template.** The file this repo follows is set
-> once in [`tracker.yaml`](tracker.yaml); `python3 bootstrap.py` fills the `<PLACEHOLDER>` tokens in
-> this README, `CLAUDE.md` and `STATUS.md`. Some pages still carry **EXAMPLE** content from the
-> reference file `2025/0360 (COD)` — replace it per `SETUP.md`.
+> **Built from the [EU legislative-tracker template](https://github.com/frankdevlabs/eu-legislative-tracker-template).**
+> The file this repo follows is set once in [`tracker.yaml`](tracker.yaml).
 
-> **Scope.** This repo tracks **one file only: `<FILE-ID>`** — Commission proposal
-> **<PROPOSAL-ID> final** of <PROPOSAL-DATE>.
-> It is **not** `<KEEP-APART-ID>` (<KEEP-APART-NOTE>), which is a separate proposal on a separate
-> track. See [`tracker.yaml`](tracker.yaml) (`file_id` vs `keep_apart`) and `STATUS.md`
+> **Scope.** This repo tracks **one file only: `2026/0390 (COD)`** — Commission proposal
+> **COM(2026) 1184 final** of 2026-12-10.
+> It is **not** `2026/0307 (COD)` (Standardisation Regulation, COM(2026) 780 — the other half of the product package) and **not**
+> `2025/0359 (COD)` (digital omnibus on AI). See [`tracker.yaml`](tracker.yaml) (`file_id` vs `keep_apart`) and `STATUS.md`
 > for why the two are kept apart.
 
-**Current status (high level):** see the full snapshot in **`STATUS.md`**.
+**Current status:** the Commission proposed the act on 10 December 2026. Council and Parliament have not started on the substance:
+no working party text, no committee referral, no rapporteur. Full snapshot in
+**[`STATUS.md`](STATUS.md)**.
 
 ---
 
@@ -24,7 +24,7 @@ The repo deliberately separates three layers so that links stay stable over time
 | Layer | Folder | What it is | Mutable? |
 |---|---|---|---|
 | **Primary sources** | [`sources/`](sources/) | Register of every official document, with links to authoritative copies | append-only |
-| **Operative-text extracts** | [`extracts/`](extracts/) | Diffable plain-text of the operative articles, for `git diff` across versions — [`commission/`](extracts/commission/) is the Commission base text, [`council/`](extracts/council/) the compromise texts | versioned |
+| **Operative-text extracts** | [`extracts/`](extracts/) | Diffable plain-text of the operative articles, for `git diff` across versions — [`commission/`](extracts/commission/) is the Commission base text, [`council/`](extracts/council/) the compromise texts once they exist | versioned |
 | **Analysis** | [`docs/`](docs/) | The human-readable analysis that links *to* the layers above | living |
 
 ### Navigation
@@ -32,17 +32,18 @@ The repo deliberately separates three layers so that links stay stable over time
 - **`STATUS.md`** — where the file stands right now (one screen).
 - **[`TIMELINE.md`](TIMELINE.md)** — full chronology, every entry linked to a source.
 - **[`docs/summary.md`](docs/summary.md)** — the plain-language summary.
+- **[`docs/what-changed.md`](docs/what-changed.md)** — current law against the proposal, per provision.
 - **[`docs/commission-proposal.md`](docs/commission-proposal.md)** — digest of the Commission proposal's explanatory memorandum.
-- **[`docs/advisory/`](docs/advisory/)** — digests of the advisory-body opinions.
+- **[`docs/advisory/`](docs/advisory/)** — state of the advisory-body opinions.
 - **[`docs/institutional-positions.md`](docs/institutional-positions.md)** — Commission vs Council vs Parliament comparison table.
 - **[`docs/member-state-positions.md`](docs/member-state-positions.md)** — what individual Council delegations are saying.
-- **[`docs/fault-lines.md`](docs/fault-lines.md)** — the contested issues likely to dominate trilogue.
+- **[`docs/fault-lines.md`](docs/fault-lines.md)** — the contested issues.
 - **[`docs/stakeholders.md`](docs/stakeholders.md)** — NGO / industry / academic positions.
 - **[`docs/provisions/`](docs/provisions/)** — one file per tracked provision.
 - **[`docs/instruments/`](docs/instruments/)** — what changes per amended/repealed instrument (driven by `tracker.yaml` `instruments`).
 - **[`sources/README.md`](sources/README.md)** — the document register.
 - **[`extracts/commission/`](extracts/commission/)** — base-text extracts of the Commission proposal (the diff baseline).
-- **[`extracts/council/`](extracts/council/)** — operative-text extracts of the Council compromise texts.
+- **[`extracts/council/`](extracts/council/)** — operative-text extracts of the Council compromise texts (none yet).
 
 ---
 
@@ -52,7 +53,7 @@ The repo deliberately separates three layers so that links stay stable over time
    paths survive renames, forks and a move to a private mirror.
 2. **Deep-link into extracts, not PDFs.** GitHub's PDF viewer does not support reliable
    `#page=` anchors, so to point at a specific article use the markdown extract's heading anchor,
-   e.g. `extracts/council/ST-<nnnn>-<yyyy>_gdpr-art3-amendments.md#point-8--article-33-breach-notification`.
+   e.g. `extracts/commission/COM-2026-1184_online-marketplaces-art19-20.md#article-19`.
 3. **Source PDFs are committed in `sources/`.** The Council compromise texts (incl. LIMITE ones)
    are hosted in this repo for transparency and offline diffing; the register also records the
    document number, the Council register reference, and any national-parliament record or public
@@ -64,7 +65,7 @@ The repo deliberately separates three layers so that links stay stable over time
 
 `<INSTITUTIONAL-ID>_<short-description>_<ISO-date>.<ext>` — the stable document number first,
 ISO date last, so chronological sort always works
-(e.g. `ST-9547-2026_council-presidency-compromise_2026-05-21`).
+(e.g. `ST-16915-2026_cover-note-proposal_2026-12-11`).
 
 ## Contributing / adding a document
 
@@ -78,8 +79,9 @@ text) hands transcription to the `transcribe-council-extract` skill for a matchi
 
 ## Reusing this template for another EU file
 
-This repo is a **GitHub template**. To track a different file: *Use this template* → fill
-[`tracker.yaml`](tracker.yaml) → run `python3 bootstrap.py` → follow `SETUP.md`.
+This repo was built from the [EU legislative-tracker template](https://github.com/frankdevlabs/eu-legislative-tracker-template).
+To track a different file: *Use this template* → fill `tracker.yaml` → run `python3 bootstrap.py` →
+follow the template's `SETUP.md`.
 
 ## Disclaimer & licence
 

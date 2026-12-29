@@ -36,7 +36,7 @@ The European Product Act repeals three horizontal acts and amends 14 regulations
 |---|---|
 | **Digital Services Act** ([2022/2065](https://eur-lex.europa.eu/eli/reg/2022/2065/oj)) | The marketplace duties build on its Article 31 ([Commission Art 19(2)](../../extracts/commission/COM-2026-1184_online-marketplaces-art19-20.md#article-19)) |
 | **Internal Market Emergency and Resilience Act** ([2024/2747](https://eur-lex.europa.eu/eli/reg/2024/2747/oj)) | Title VI applies only when this act is activated ([Commission Art 122](../../extracts/commission/COM-2026-1184_emergency-art122-126.md#article-122)) |
-| **Cyber Resilience Act** ([2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj)) | In the group of *other* acts; outside the general Commission power ([Commission Art 109(9)](../../extracts/commission/COM-2026-1184_union-level-enforcement-art108-113.md#article-109)) |
+| **Cyber Resilience Act** ([2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj)) | In the group of *other* acts; outside the general Commission power ([Commission Art 109(9)](../../extracts/commission/COM-2026-1184_union-level-enforcement-art108-113.md#article-109)). Followed in the [CRA tracker](https://github.com/frankdevlabs/cra-2024-2847) |
 
 ## Pending proposals — keep apart
 

@@ -5,65 +5,65 @@
 # same T1-*/T2-*/T3-* codes. STATUS.md's "As of" date = this file's `last_run`.
 #
 # Ships EMPTY — the first tracker run populates it. Nothing to seed by hand.
-last_run: 2026-12-29T16:36:50Z
+last_run: 2026-12-30T16:36:44Z
 sources:
   T1-01:
-    last_seen_hash: "sha256:68d82165d69eb84544b45014e05a8255af7e29913456a906341fcf53f26e4bed"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:ee01260fa0c20f874cac3dff8965b83fd359d04eff34cca9878f3175837119e3"
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-02:
     last_seen_hash: "sha256:7ede68b13407e3e365a61f8aa0a9c152683d1a4836160654bbeb09ece518e9f1"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-03:
-    last_seen_hash: "sha256:7d646a98764afd6ba37a4f732c318244c36494da0865cceb79abcc519c167575"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:33d4d98bdcec566111d2e91e5342c5e7f8c647a50dcc2f6d4f6586b53dc2798c"
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-04:
     last_seen_hash: "sha256:1c67d85ee87bd45320913a474d8196a8d46f2dc215b57bd309cf20537b5c39de"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-05:
     seen_refs: []
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-06:
     seen_refs: []
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-07:
     seen_refs: []
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-08:
     seen_refs: []
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-09:
     seen_refs: []
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-10:
-    last_seen_hash: "sha256:583b50b30836da5f847a604ef99333b1fc3c8436e483dbfefed8601406251a62"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:e0037f7ac99913cabd082f3ce56e65cbce017e227e23ff4ab9cf0fb191d82915"
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-11:
-    last_seen_hash: "sha256:02be8a1fa8e512b3aad665f9959d53caf9f9679783c5967efaea22c378a484e0"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:50db7944832734c09cdc20225f2509ae2841cb67ce9c53aa27a3fbbc4b6d0dea"
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-12:
-    last_seen_hash: "sha256:212ac2c96c4d7644c984883197c682fe928e68337e5d113f02015a8990849787"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:67d34986cbcd8bf2d35a883017c103fbc52aa6ec12e2c27644227d78f613bcb0"
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-13:
-    last_seen_hash: "sha256:92173c6da8b2eadddb851cb4a367de8ba1b3693c3853beaa791b64b551446497"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:6f5a7e7e5c38bedfbcd3a5008bce44b99864b13a8996b6b44eb7fa23532663fa"
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-14:
     last_seen_hash: "sha256:d2ddbaf27be059b8ace863ebdf375f2caca3cc6099c7b6186c9dc1a7ab601f5f"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T1-15:
     last_seen_hash: "sha256:9b4eab90bd852d9a862e1c0e7cce4f301e86155dafabaf586224c5b3d9ff4c52"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_at: 2026-12-30T16:36:44Z
   T2-01:
-    last_seen_hash: "sha256:ee2d3b0cf8431645f14b6c30dc9a0f559fc371b55683857c767be024d645840f"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:12a8e03b5a0b96bffa9688f833a1b3be1c0876376b3a767aa4fbb00cf9c20057"
+    last_seen_at: 2026-12-30T16:36:44Z
   T2-02:
-    last_seen_hash: "sha256:48a8bf9238a724179c0fcb287707de52fbadfbdf67691f32f10ef0056a11f608"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:b8e20a037d2503783039f094ae2a4a5ce7cbfd740b5b113b0a12ed9c6d443680"
+    last_seen_at: 2026-12-30T16:36:44Z
   T2-03:
-    last_seen_hash: "sha256:35cd9d438373f97b94066aef4a5624ec6f6d560b4681410d0c1151cee0f3087e"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:5823a284dc3b3861d752691e0396615189314505dc9a5219b6e70d3e7f0ab788"
+    last_seen_at: 2026-12-30T16:36:44Z
   T2-04:
-    last_seen_hash: "sha256:a5bf414e42b32ff15e9dfd0d7c3e68a1503275116bedae3a09ea3689b6b7ad8d"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:575817f27b53071900ce4888c5eb2921b0474d06e30c94a7e1d0ae61954d792d"
+    last_seen_at: 2026-12-30T16:36:44Z
   T2-05:
-    last_seen_hash: "sha256:e73fc28970992b4a93ca763ea732953231edd1976ae29e929a5194f00a0a46f7"
-    last_seen_at: 2026-12-29T16:36:50Z
+    last_seen_hash: "sha256:8c4905a848703f879696bf517fa50f7f904540f6ee0eb0542feb71d9a165267a"
+    last_seen_at: 2026-12-30T16:36:44Z

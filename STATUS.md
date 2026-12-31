@@ -7,7 +7,7 @@
 | **Legal bases** | Articles 33, 114 and 207(2) TFEU |
 | **OLP stage** | **Before the first reading.** The proposal is with the Council and Parliament; no committee referral and no working party text. |
 | **Latest text** | The Commission proposal. No compromise text and no draft report exist. |
-| **As of** | **30 December 2026** (= `data/tracker-state.yaml` `last_run`) |
+| **As of** | **31 December 2026** (= `data/tracker-state.yaml` `last_run`) |
 
 > Living snapshot — **not legal advice** ([`DISCLAIMER.md`](DISCLAIMER.md)). Procedure is sourced from [`sources/`](sources/) +
 > [`TIMELINE.md`](TIMELINE.md); content from [`extracts/`](extracts/). Extracts are working transcriptions — verify before relying

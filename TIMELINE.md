@@ -22,6 +22,7 @@
 | 2026-06-17 | Regulatory Scrutiny Board consulted; positive opinions with reservations on both parts of the impact assessment | [explanatory memorandum](extracts/commission/COM-2026-1184_explanatory-memorandum.md) |
 | 2026-09-22 | EESC Bureau decides on opinion INT/1137 | [EESC](https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/european-product-act) |
 | 2026-10-06 | Commission proposes the Standardisation Regulation, COM(2026) 780, file 2026/0307 — the other half of the package, not tracked here | [related instruments](docs/instruments/related-instruments.md) |
+| 2026-10-22 | MEP Christian Doleschal (EPP) records an interest-representative meeting with BDI (Federation of German Industries) — a Rules-of-Procedure transparency disclosure, before the proposal; not a co-legislative step and no committee role assigned | [Oeil](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0390(COD)) |
 | 2026-12-04 | Dutch government announces a separate assessment (BNC-fiche) of the European Product Act | [register](sources/README.md#member-state-positions) |
 | 2026-12-10 | **Commission adopts the proposal, COM(2026) 1184 final** | [register](sources/README.md#commission) · [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184) |
 | 2026-12-10 | BEUC and other organisations criticise the removal of a last-resort rule for marketplaces | [stakeholders](docs/stakeholders.md#beuc-and-co-signatories) |
